@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+/* ─── CSS Variables ─── */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --navy: #263272;
+  --sky-blue: #53c2ec;
+  --orange: #f4802e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+/* ─── Base ─── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  line-height: 1.6;
+  font-family: "Nunito", sans-serif;
+}
+
+/* ─── Utilities ─── */
+.caps {
+  text-transform: uppercase;
+}
+
+/* ─── Slide-in animation ─── */
+@keyframes slideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-in {
+  animation: slideIn 2s ease-in-out forwards;
+}
+
+/* ─── Signature image ─── */
+.responsive-signature-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ─── Footer ─── */
+.foot {
+  background-color: black;
+  color: white;
+}
+
+/* ─── Carousel ─── */
+@keyframes carouselScroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-carousel-scroll {
+  animation: carouselScroll 30s linear infinite;
+}
+
+/* ─── FAQ gear animations ─── */
+@keyframes spin-gear-left {
+  from {
+    transform: scale(1.2) translateX(0) rotate(0deg);
+  }
+
+  to {
+    transform: scale(1.2) translateX(-1.5rem) rotate(-360deg);
+  }
+}
+
+@keyframes spin-gear-right {
+  from {
+    transform: scale(1.2) translateX(0) rotate(0deg);
+  }
+
+  to {
+    transform: scale(1.2) translateX(1.5rem) rotate(360deg);
+  }
+}
+
+.faq-item {
+  z-index: 1;
+}
+
+.faq-item.expanded {
+  z-index: 2;
+}
+
+.faq-item.expanded .faq-gear-container {
+  z-index: 4;
+  position: relative;
+}
+
+.faq-gear-container:hover .faq-gear-img,
+.faq-gear-container:hover .faq-gear-text {
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+/* Left-side FAQ gear expanded */
+.faq-item.expanded:not(.right) .faq-gear-container .faq-gear-img,
+.faq-item.expanded:not(.right) .faq-gear-container .faq-gear-text {
+  transform: scale(1.2) translateX(-1.5rem);
+  animation: spin-gear-left 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Right-side FAQ gear expanded */
+.faq-item.right.expanded .faq-gear-container .faq-gear-img,
+.faq-item.right.expanded .faq-gear-container .faq-gear-text {
+  transform: scale(1.2) translateX(1.5rem);
+  animation: spin-gear-right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* FAQ answer bubble */
+.faq-answer {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) scale(0.95);
+  transition:
+    opacity 0.4s,
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faq-item.expanded .faq-answer {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(62%) translateY(-50%) scale(1);
+}
+
+.faq-item.right.expanded .faq-answer {
+  transform: translateX(-85%) translateY(-50%) scale(1);
+}
+
+/* ─── Team member images ─── */
+.team-member-img {
+  width: 5rem;
+  height: 5rem;
+  transition:
+    border-color 0.2s,
+    transform 0.3s;
+  border-radius: 9999px;
+  object-fit: cover;
+  border: 4px solid #fff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  display: block;
+}
+
+.team-member-img:hover {
+  border-color: var(--orange);
+  transform: scale(1.2);
+}
+
+/* ─── Mobile responsive ─── */
+@media (max-width: 768px) {
+  .team-member-img {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .foot {
+    padding-left: 4px;
+    padding-right: 4px;
+    min-height: 320px;
+  }
+
+  .responsive-signature-img {
+    max-width: 320px;
+    max-height: 80px;
+  }
+
+  .faq-gear-container {
+    width: 8rem;
+    height: 8rem;
+  }
+
+  .faq-gear-text {
+    width: 5rem;
+    font-size: 0.75rem;
+  }
+
+  .faq-answer {
+    min-width: 200px;
+    max-width: 220px;
+    font-size: 0.875rem;
+  }
+
+  .faq-item.expanded .faq-answer {
+    transform: translateX(45%) translateY(-50%) scale(1);
+  }
+
+  .faq-item.right.expanded .faq-answer {
+    transform: translateX(-77%) translateY(-50%) scale(1);
+  }
+
+  .faq-grid>.grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(4, auto);
+  }
+}
